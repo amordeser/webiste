@@ -1,0 +1,22 @@
+{
+  "name": "amordeser",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitio web de Amor de Ser — Mermeladas artesanales de Guatapé",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "astro": "^7.5.0"
+  }
+}

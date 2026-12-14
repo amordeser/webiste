@@ -1,0 +1,23 @@
+---
+import sitio from '../data/sitio.json';
+import Icono from './Icono.astro';
+import { enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
+const d = sitio.destacado;
+---
+<section id="destacado" class="seccion">
+  <div class="contenedor destacado">
+    <div class="destacado__imagen" data-revelar>
+      <img src={tamano(d.imagen, 1254)} alt={d.titulo} loading="lazy" width="1254" height="1254" />
+      {d.imagenAlterna && <img class="destacado__alterna" src={tamano(d.imagenAlterna, 1024)} alt="" loading="lazy" width="1024" height="1024" />}
+    </div>
+    <div class="destacado__texto" data-revelar="derecha">
+      <p class="antetitulo">{d.antetitulo}</p>
+      <h2>{d.titulo}</h2>
+      <p class="texto-suave">{d.texto}</p>
+      <p class="destacado__precio">{precioCOP(d.precio)}</p>
+      <a class="boton boton--primario" href={enlaceWhatsapp(`¡Hola! Quiero pedir la ${d.titulo}.`)} target="_blank" rel="noopener">
+        {d.boton} <Icono nombre="flecha" />
+      </a>
+    </div>
+  </div>
+</section>

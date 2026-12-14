@@ -1,0 +1,59 @@
+---
+import sitio from '../data/sitio.json';
+import sabores from '../data/sabores.json';
+import colecciones from '../data/colecciones.json';
+import Icono from './Icono.astro';
+import { enlaceWhatsapp } from '../lib/utils';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="pie__franja">
+    <div class="contenedor pie__superior">
+      <div>
+        <a class="logo logo--grande" href="#inicio">{sitio.nombre}</a>
+        <p class="pie__lema">Mermeladas artesanales hechas a mano en {sitio.origen}.</p>
+      </div>
+      <div class="pie__contacto">
+        <p class="pie__titulo">Haz tu pedido</p>
+        <a class="pie__whatsapp" href={enlaceWhatsapp()} target="_blank" rel="noopener">
+          <span>WhatsApp {sitio.whatsappVisible}</span>
+          <Icono nombre="flecha" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor pie__columnas">
+    <div>
+      <h4 class="pie__titulo">Sabores</h4>
+      <ul>{sabores.slice(0, 6).map((s) => <li><a href="#sabores">{s.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4 class="pie__titulo">Cajas de regalo</h4>
+      <ul>{colecciones.map((c) => <li><a href="#cajas">{c.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4 class="pie__titulo">Medios de pago</h4>
+      <ul>{sitio.mediosDePago.map((m) => <li><span>{m}</span></li>)}</ul>
+    </div>
+    <div>
+      <h4 class="pie__titulo">Síguenos</h4>
+      <ul>
+        <li><a href={sitio.redes.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={sitio.redes.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pie__legal">
+    <div class="contenedor pie__legal-fila">
+      <p>© {anio} {sitio.nombre}. Hecho con amor en Guatapé.</p>
+      <p>Envíos a toda Colombia</p>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-flotante" href={enlaceWhatsapp()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5.1 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>

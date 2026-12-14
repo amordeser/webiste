@@ -1,0 +1,130 @@
+---
+/**
+ * Banner principal: panel de marca a la izquierda + carrusel cinematográfico de sabores a la derecha,
+ * con el sello giratorio del logo montado sobre la unión.
+ * Los sabores del carrusel se eligen en src/data/sitio.json → portada.diapositivas
+ */
+import sitio from '../data/sitio.json';
+import sabores from '../data/sabores.json';
+import Icono from './Icono.astro';
+import Arbol from './Arbol.astro';
+import { enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
+
+const p = sitio.portada;
+const diapositivas = p.diapositivas
+  .map((d) => ({ ...d, datos: sabores.find((s) => s.nombre === d.sabor) }))
+  .filter((d) => d.datos);
+const srcset = (url: string) => `${tamano(url, 800)} 800w, ${tamano(url, 1200)} 1200w, ${tamano(url, 1600)} 1536w`;
+---
+<section id="inicio" class="portada" style={`--acento:${diapositivas[0]?.color}; --duracion:${p.duracionSegundos}s`} data-carrusel>
+  <!-- Panel de marca -->
+  <div class="portada__panel">
+    <div class="portada__fondo" aria-hidden="true">
+      <Arbol class="portada__arbol" />
+      <div class="portada__grano"></div>
+    </div>
+    <div class="portada__texto">
+      <p class="antetitulo antetitulo--dorado">{p.antetitulo}</p>
+      <h1>{p.titulo}<br /><em>{p.tituloCursiva}</em></h1>
+      <p class="portada__lema">{p.texto}</p>
+      <div class="acciones">
+        <a class="boton boton--crema" href="#sabores">Ver sabores <Icono nombre="flecha" /></a>
+        <a class="boton boton--claro" href={enlaceWhatsapp()} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <ul class="portada__sellos">
+        <li>Fruta real en trozos</li>
+        <li>Sin conservantes</li>
+        <li>Envíos a toda Colombia</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Carrusel de sabores -->
+  <div class="escenario" aria-roledescription="carrusel" aria-label="Sabores destacados">
+    {diapositivas.map((d, i) => (
+      <figure class:list={['escena', { activa: i === 0 }]} data-color={d.color} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <img
+          src={tamano(d.datos!.imagen, 1200)}
+          srcset={srcset(d.datos!.imagen)}
+          sizes="(min-width: 1024px) 56vw, 100vw"
+          alt={`Mermelada de ${d.datos!.nombre}`}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </figure>
+    ))}
+    <div class="escenario__velo" aria-hidden="true"></div>
+
+    <div class="escenario__pie">
+      <div class="leyendas" aria-live="polite">
+        {diapositivas.map((d, i) => (
+          <div class:list={['leyenda', { activa: i === 0 }]}>
+            <p class="leyenda__perfil"><span class="leyenda__numero">{String(i + 1).padStart(2, '0')}</span>{d.datos!.perfil}</p>
+            <p class="leyenda__nombre">{d.datos!.nombre}</p>
+            <a class="leyenda__pedir" href={enlaceWhatsapp(`¡Hola! Quiero pedir la mermelada de ${d.datos!.nombre}.`)} target="_blank" rel="noopener" tabindex={i === 0 ? 0 : -1}>
+              {precioCOP(d.datos!.precio)} · Pedir <Icono nombre="flecha" />
+            </a>
+          </div>
+        ))}
+      </div>
+      <div class="progreso" role="tablist" aria-label="Elegir sabor">
+        {diapositivas.map((d, i) => (
+          <button class:list={['progreso__barra', { activa: i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={d.datos!.nombre} data-ir={i}>
+            <span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo sobre la unión -->
+  <div class="sello" aria-hidden="true">
+    <div class="sello__centro"><Arbol class="sello__arbol" /></div>
+  </div>
+
+  <a href="#destacado" class="portada__scroll" aria-label="Bajar">
+    <span>Descubre</span>
+    <Icono nombre="flecha-abajo" />
+  </a>
+</section>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-carrusel]');
+  if (raiz) {
+    const escenas = [...raiz.querySelectorAll<HTMLElement>('.escena')];
+    const leyendas = [...raiz.querySelectorAll<HTMLElement>('.leyenda')];
+    const barras = [...raiz.querySelectorAll<HTMLButtonElement>('.progreso__barra')];
+    const duracion = parseFloat(getComputedStyle(raiz).getPropertyValue('--duracion')) * 1000 || 6000;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let actual = 0;
+    let temporizador: number | undefined;
+
+    const mostrar = (n: number) => {
+      actual = (n + escenas.length) % escenas.length;
+      escenas.forEach((e, i) => { e.classList.toggle('activa', i === actual); e.setAttribute('aria-hidden', String(i !== actual)); });
+      leyendas.forEach((l, i) => {
+        l.classList.toggle('activa', i === actual);
+        l.querySelector('a')?.setAttribute('tabindex', i === actual ? '0' : '-1');
+      });
+      barras.forEach((b, i) => {
+        b.classList.toggle('activa', i === actual);
+        b.classList.toggle('vista', i < actual);
+        b.setAttribute('aria-selected', String(i === actual));
+        // reinicia la animación de la barra
+        const s = b.querySelector('span'); if (s) { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; }
+      });
+      raiz.style.setProperty('--acento', escenas[actual].dataset.color || '');
+      programar();
+    };
+    const programar = () => {
+      clearTimeout(temporizador);
+      if (!quieto && !document.hidden) temporizador = window.setTimeout(() => mostrar(actual + 1), duracion);
+    };
+
+    barras.forEach((b) => b.addEventListener('click', () => mostrar(Number(b.dataset.ir))));
+    document.addEventListener('visibilitychange', programar);
+    if (quieto) raiz.classList.add('sin-movimiento');
+    programar();
+  }
+</script>

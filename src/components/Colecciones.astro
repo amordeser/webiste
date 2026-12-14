@@ -1,0 +1,35 @@
+---
+import colecciones from '../data/colecciones.json';
+import Icono from './Icono.astro';
+import { enlaceWhatsapp, tamano } from '../lib/utils';
+// Distribución tipo mosaico: 7 + 5 columnas arriba, 4 + 4 + 4 abajo.
+const columnas = ['col-7', 'col-5', 'col-4', 'col-4', 'col-4'];
+---
+<section id="cajas" class="seccion seccion--amplia">
+  <div class="contenedor">
+    <div class="titulo-centro" data-revelar>
+      <p class="antetitulo">Para regalar y compartir</p>
+      <h2>Cajas y presentaciones</h2>
+    </div>
+
+    <div class="mosaico">
+      {colecciones.map((c, i) => (
+        <article class={columnas[i % columnas.length]} data-revelar>
+          <a class="tarjeta-imagen" href={enlaceWhatsapp(`¡Hola! Me interesa: ${c.nombre} (${c.detalle}).`)} target="_blank" rel="noopener">
+            <div class:list={['tarjeta-imagen__marco', c.formato === 'ancho' ? 'proporcion-ancha' : 'proporcion-alta']}>
+              <img src={tamano(c.imagen, 1200)} alt={c.nombre} loading="lazy" />
+              <div class="tarjeta-imagen__velo"></div>
+              <div class="tarjeta-imagen__texto">
+                <p class="tarjeta-imagen__detalle">{c.detalle}</p>
+                <h3>{c.nombre}</h3>
+                <p>{c.descripcion}</p>
+                <span class="tarjeta-imagen__accion">Cotizar <Icono nombre="flecha" /></span>
+              </div>
+              <span class="tarjeta-imagen__linea"></span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

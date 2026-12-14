@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import sitio from '../data/sitio.json';
+import sabores from '../data/sabores.json';
+import { ruta, tamano } from '../lib/utils';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;
+}
+const {
+  titulo = `${sitio.nombre} · ${sitio.eslogan} de Guatapé`,
+  descripcion = sitio.descripcion,
+  imagen = 'images/og.jpg',
+} = Astro.props;
+const primeraPortada = sabores.find((x) => x.nombre === sitio.portada.diapositivas[0]?.sabor)?.imagen;
+// En la URL de prueba de GitHub no queremos que Google indexe el sitio.
+const esPrueba = !Astro.site?.hostname.endsWith('amordeser.com');
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagenAbs = new URL(ruta(imagen), Astro.site);
+
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  url: sitio.url,
+  telephone: sitio.whatsappVisible,
+  address: { '@type': 'PostalAddress', addressLocality: 'Guatapé', addressRegion: 'Antioquia', addressCountry: 'CO' },
+  sameAs: Object.values(sitio.redes),
+};
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {esPrueba && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href={ruta('favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={ruta('favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={ruta('apple-touch-icon.png')} />
+    <link rel="manifest" href={ruta('site.webmanifest')} />
+    <meta name="theme-color" content="#3d4719" />
+    <link rel="preconnect" href="https://blogger.googleusercontent.com" />
+    {primeraPortada && <link rel="preload" as="image" href={tamano(primeraPortada, 1200)} fetchpriority="high" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenAbs} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      // Aparición suave de los elementos con [data-revelar] al hacer scroll.
+      const elementos = document.querySelectorAll('[data-revelar]');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const obs = new IntersectionObserver(
+          (entradas) => entradas.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+          }),
+          { rootMargin: '0px 0px -10% 0px' }
+        );
+        elementos.forEach((el) => obs.observe(el));
+      } else {
+        elementos.forEach((el) => el.classList.add('visible'));
+      }
+    </script>
+  </body>
+</html>

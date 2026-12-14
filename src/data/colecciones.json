@@ -1,0 +1,37 @@
+[
+  {
+    "nombre": "Caja Colección",
+    "detalle": "5 frascos de 105 ml · $80.000",
+    "descripcion": "Para coleccionistas de sabor: elige 5 mermeladas y explora toda la variedad.",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhN-nC4TQRspmrvCkl6AGWQCBNYTRCy7h6FxKV1IxUGuXKVCdYu7Mt-bAfaj9iBxJX5jvdFggx1JG8vMq9YSlYDfZXUmM9F4i9myTKXhb8xpqVZGDld3wFOtHbqmPPJS-ZDx5ZSxtkv4-P0foDwFnPlGNvAOZmkpqF1N4iidaODgmdOBwgr1mObJrnkyXCt/s1600/MOLV5795.PNG",
+    "formato": "ancho"
+  },
+  {
+    "nombre": "Caja Compartir",
+    "detalle": "4 frascos de 105 ml · $63.000",
+    "descripcion": "Un pack generoso para descubrir sabores con los que amas.",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2Fvvz0Ac8HzcvaT-Yvd9D6s0xRFxHTLCUa8L0LkPsuR2mRxse93gZx9_l9Y6pl9XqulBYBz_dlITUHmPrc82XOXhgcMgDHrAiXDtfTh1ZskChv1TGZte5uY6wcyVpZ3qtsZgOgEnXuZ_3HFPbCtWRENnWLDaGngRAyYUC78I8MTvmHGod9piAQEswLC5J/s1200/AMGGE2373.JPG",
+    "formato": "alto"
+  },
+  {
+    "nombre": "Edición Guatapé",
+    "detalle": "3 frascos de 105 ml · $50.000",
+    "descripcion": "Inspirada en los zócalos y calles coloridas del pueblo.",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXE4cwAz9eBQxvaSU3XtpP8jR2NCr6H-vPawjZdlP76Z9jwFkzQrdOu5L8Y5AodepEk3gmOxCrzYmfXTReVkaajdtrX6zkKDAjmXBncqjquZbpAhMKxhdG33doUhaH2vXbEztkVCYGFgYpEC_CHnh4qSmjyd2YFDn0KqJJ7awgypW7Q2lvUACz0t6EQa6W/s1200/Caja%20cerrrada.png",
+    "formato": "alto"
+  },
+  {
+    "nombre": "Frasco personalizado",
+    "detalle": "105 ml",
+    "descripcion": "Con etiqueta personalizada para tus celebraciones.",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9jgFj8GJszdzbFtdBVuOKL6pr8ebazP05JsqtUmqRPld2i3oNTGLGd6HxA597Y9hs3Ra999pA1Ehkchh_16T9dVmWGuwjZuYchnR4NzIFftcwRU3f6cl3OYSy15YDw2A8N_A_yPkWCg29-8lqsyr6n3DVi3kuaZ8XtQu7JoYU9H-Uun7oeN7vIKPtaEtq/s1200/ELWE2086.JPG",
+    "formato": "alto"
+  },
+  {
+    "nombre": "Recordatorios mini",
+    "detalle": "Frasco de 40 ml",
+    "descripcion": "Detalles para eventos personales y corporativos.",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgyZfa0Oxr13_R8jJ8c1iFR2MvTzugPPZOvidvBbdizSJZUB-hKD1E-Kyve1DKd4_txoGsO0g5OqJmNqex2hZIxeyX-fPvZOnCPP56fD0epMZl3lyFsjxkz82gWiMCpkSFT8P5eybar0kEsxPBZsokqSyygN78gquD2oivwo_Hm35A2ZS_4k9tnzyNl6aWK/s1200/DWZK0590.PNG",
+    "formato": "alto"
+  }
+]

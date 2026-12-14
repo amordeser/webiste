@@ -1,0 +1,8 @@
+---
+/** Árbol del logo de Amor de Ser, en vector. Toma el color del texto (currentColor). */
+import arbol from '../assets/arbol.svg?raw';
+interface Props { class?: string }
+const { class: clase = '' } = Astro.props;
+const svg = arbol.replace('<svg ', `<svg class="${clase}" aria-hidden="true" focusable="false" `);
+---
+<Fragment set:html={svg} />

@@ -1,0 +1,77 @@
+{
+  "nombre": "Amor de Ser",
+  "eslogan": "Mermeladas artesanales",
+  "origen": "Guatapé, Antioquia",
+  "descripcion": "Mermeladas artesanales hechas a mano en Guatapé con fruta real en trozos, azúcar moderada y sin conservantes, colorantes ni saborizantes artificiales.",
+  "url": "https://www.amordeser.com",
+  "whatsapp": "573015615467",
+  "whatsappVisible": "+57 301 561 5467",
+  "mensajeWhatsapp": "¡Hola Amor de Ser! Quiero hacer un pedido 🍓",
+  "redes": {
+    "instagram": "https://www.instagram.com/mermeladas_amordeser",
+    "facebook": "https://www.facebook.com/people/Amor-De-Ser/100089078794819/"
+  },
+  "mediosDePago": [
+    "Transferencia bancaria",
+    "Nequi",
+    "Daviplata",
+    "Efectivo en ferias y entregas"
+  ],
+  "menu": [
+    {
+      "texto": "Sabores",
+      "enlace": "#sabores"
+    },
+    {
+      "texto": "Cajas de regalo",
+      "enlace": "#cajas"
+    },
+    {
+      "texto": "Nosotros",
+      "enlace": "#nosotros"
+    },
+    {
+      "texto": "Preguntas",
+      "enlace": "#faq"
+    }
+  ],
+  "instagramUsuario": "@mermeladas_amordeser",
+  "destacado": {
+    "antetitulo": "Colección destacada",
+    "titulo": "Caja Edición Guatapé",
+    "texto": "Nuestro paquete más especial. Su diseño celebra Guatapé y evoca los coloridos zócalos y calles del pueblo: un regalo que cuenta nuestra historia local. Elige 3 mermeladas de tu preferencia.",
+    "precio": 50000,
+    "boton": "Pedir la caja",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmEEdWM9nn1qkptS_d6isEi_tcblmgxGKjVK0ddkaGQGXmPDZWxJk8kO2cDUtm0RfQMt9Lj7He_GlE08F4BokZwv_mCK6DLbdn1if6XKKZto1xtnq81xsrx3GzOWI93-rMlc-xS3kS7pvm007O_J1RLZNXHTepaXudHWGfBZA-sIb15EFGaa4mOmBMawHc/s1600/ERHZ2777.PNG",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXE4cwAz9eBQxvaSU3XtpP8jR2NCr6H-vPawjZdlP76Z9jwFkzQrdOu5L8Y5AodepEk3gmOxCrzYmfXTReVkaajdtrX6zkKDAjmXBncqjquZbpAhMKxhdG33doUhaH2vXbEztkVCYGFgYpEC_CHnh4qSmjyd2YFDn0KqJJ7awgypW7Q2lvUACz0t6EQa6W/s1024/Caja%20cerrrada.png"
+  },
+  "portada": {
+    "antetitulo": "Hechas a mano en Guatapé",
+    "titulo": "Mermeladas reales,",
+    "tituloCursiva": "hechas con amor",
+    "texto": "Fruta en trozos, hierbas y especias en combinaciones únicas. Sin conservantes, colorantes ni saborizantes artificiales.",
+    "duracionSegundos": 6,
+    "diapositivas": [
+      {
+        "sabor": "Fresa y Canela",
+        "color": "#c4303a"
+      },
+      {
+        "sabor": "Mango y Maracuyá",
+        "color": "#e8a321"
+      },
+      {
+        "sabor": "Mora y Coco",
+        "color": "#8a3a78"
+      },
+      {
+        "sabor": "Uchuva y Naranja",
+        "color": "#ec7d24"
+      },
+      {
+        "sabor": "Kiwi y Manzana",
+        "color": "#8db33a"
+      }
+    ]
+  }
+}

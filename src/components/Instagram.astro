@@ -1,0 +1,35 @@
+---
+import sitio from '../data/sitio.json';
+import sabores from '../data/sabores.json';
+import Icono from './Icono.astro';
+import { tamano } from '../lib/utils';
+// Franja que se desliza sola: alterna fotos de textura y de frasco de cada sabor.
+// Cámbialas por fotos de tu Instagram cuando quieras (lista "fotos").
+const fotos = sabores.flatMap((s) => [s.imagenAlterna, s.imagen]).filter(Boolean) as string[];
+---
+<section class="seccion seccion--galeria">
+  <div class="contenedor">
+    <div class="titulo-centro" data-revelar>
+      <p class="antetitulo">Síguenos</p>
+      <h2><a href={sitio.redes.instagram} target="_blank" rel="noopener" class="enlace-titulo">{sitio.instagramUsuario}</a></h2>
+      <p class="texto-suave">Recetas, nuevos sabores y fechas de ferias en Guatapé.</p>
+    </div>
+  </div>
+
+  <div class="cinta" style={`--elementos:${fotos.length}`}>
+    <div class="cinta__pista">
+      {[0, 1].map((copia) => (
+        <ul class="cinta__grupo" aria-hidden={copia === 1 ? 'true' : undefined}>
+          {fotos.map((f) => (
+            <li>
+              <a href={sitio.redes.instagram} target="_blank" rel="noopener" class="galeria__item" tabindex={copia === 1 ? -1 : undefined} aria-label="Ver en Instagram">
+                <img src={tamano(f, 500)} alt="" loading="lazy" width="500" height="500" />
+                <span class="galeria__velo"><Icono nombre="instagram" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

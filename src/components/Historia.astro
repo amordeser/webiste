@@ -1,0 +1,32 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsapp } from '../lib/utils';
+const programas = [
+  { titulo: 'Reciclatón', texto: 'Devuélvenos 6 frascos limpios y recibe una mermelada gratis.' },
+  { titulo: 'Tarjeta de gratitud', texto: 'Cada compra directa suma un sello. Con 10 sellos, te regalamos una mermelada.' },
+];
+---
+<section id="nosotros" class="seccion seccion--amplia fondo-lino">
+  <div class="contenedor-angosto centrado" data-revelar>
+    <p class="antetitulo">Nosotros</p>
+    <h2 class="cita">
+      Creemos en la fruta real, en combinaciones que sorprenden y en un dulzor que no opaca el sabor. Por eso cada frasco se hace a mano, <em>con amor</em>.
+    </h2>
+    <p class="texto-suave parrafo-centro">
+      Hacemos mermeladas artesanales en Guatapé con frutas, plantas y semillas, sin conservantes, colorantes ni saborizantes artificiales. Una forma sencilla de comer más fruta de verdad, en el desayuno, en la mesa o en la coctelería.
+    </p>
+
+    <div class="programas">
+      {programas.map((p) => (
+        <div class="programa">
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </div>
+      ))}
+    </div>
+
+    <a class="boton boton--contorno" href={enlaceWhatsapp('¡Hola! Quiero saber más sobre Amor de Ser.')} target="_blank" rel="noopener">
+      Escríbenos <Icono nombre="flecha" />
+    </a>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import sabores from '../data/sabores.json';
+import sitio from '../data/sitio.json';
+import Icono from './Icono.astro';
+import { enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
+const visibles = sabores.filter((s) => s.disponible);
+---
+<section id="sabores" class="seccion fondo-lino">
+  <div class="contenedor">
+    <div class="titulo-fila" data-revelar>
+      <div>
+        <p class="antetitulo">Catálogo de sabores</p>
+        <h2>Ocho combinaciones únicas</h2>
+      </div>
+      <a class="enlace-flecha" href={enlaceWhatsapp('¡Hola! ¿Qué sabores tienen disponibles hoy?')} target="_blank" rel="noopener">
+        Consultar disponibilidad <Icono nombre="flecha" />
+      </a>
+    </div>
+
+    <div class="productos">
+      {visibles.map((s) => (
+        <article class="producto" data-revelar>
+          <a href={enlaceWhatsapp(`¡Hola! Quiero pedir la mermelada de ${s.nombre} (${s.contenido}).`)} target="_blank" rel="noopener">
+            <div class:list={['producto__imagen', { 'con-alterna': s.imagenAlterna }]}>
+              <img class="producto__foto" src={tamano(s.imagen, 800)} alt={`Mermelada de ${s.nombre}`} loading="lazy" width="800" height="1000" />
+              {s.imagenAlterna && (
+                <img class="producto__foto producto__foto--alterna" src={tamano(s.imagenAlterna, 800)} alt="" loading="lazy" width="800" height="1000" />
+              )}
+              {s.etiqueta && <span class="insignia">{s.etiqueta}</span>}
+              <span class="producto__accion">Pedir por WhatsApp</span>
+            </div>
+            <div class="producto__info">
+              <p class="producto__perfil">{s.perfil}</p>
+              <h3>{s.nombre}</h3>
+              <p class="producto__descripcion">{s.descripcion}</p>
+              <div class="producto__precio">
+                <span>{precioCOP(s.precio)}</span>
+                <span class="separador"></span>
+                <span class="producto__contenido">{s.contenido}</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

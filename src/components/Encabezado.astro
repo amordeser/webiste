@@ -1,0 +1,35 @@
+---
+import sitio from '../data/sitio.json';
+import Icono from './Icono.astro';
+import { enlaceWhatsapp } from '../lib/utils';
+---
+<header class="encabezado">
+  <nav class="contenedor encabezado__fila" aria-label="Principal">
+    <a href="#inicio" class="logo">{sitio.nombre}</a>
+
+    <ul class="menu" id="menu-principal">
+      {sitio.menu.map((item) => <li><a class="menu__enlace subrayado" href={item.enlace}>{item.texto}</a></li>)}
+    </ul>
+
+    <div class="encabezado__iconos">
+      <a class="icono-boton" href={sitio.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icono nombre="instagram" /></a>
+      <a class="icono-boton" href={enlaceWhatsapp()} target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"><Icono nombre="whatsapp" /></a>
+      <button class="icono-boton menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <Icono nombre="menu" class="icono icono--abrir" />
+        <Icono nombre="cerrar" class="icono icono--cerrar" />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.menu-boton');
+  const menu = document.getElementById('menu-principal');
+  const cerrar = () => { boton?.setAttribute('aria-expanded', 'false'); menu?.classList.remove('abierto'); };
+  boton?.addEventListener('click', () => {
+    const abierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', String(!abierto));
+    menu?.classList.toggle('abierto', !abierto);
+  });
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrar));
+</script>

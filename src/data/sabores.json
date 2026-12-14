@@ -1,0 +1,90 @@
+[
+  {
+    "nombre": "Mango y Maracuyá",
+    "perfil": "Fresca y ligeramente ácida",
+    "descripcion": "Sobre tostadas con queso crema, como topping de yogur o con pancakes, carnes y pescados.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRbLxf3tTCR5UqLw7GGocb9U2RpTzAjMq8DOotov6B0YrHBLIBUkbu3Hj8mFU-cHe2pMjaD4k2ucDw2znsp79268YByVtqvqkf64aY0oKwffY5ySd3naTcP6-5Gx-PIO9LHChHSeSQAqDn9kmP_7aqY3_s_TMy3AxrRJa3H4KkEkkHBGWo0LQIH3hk3Wta/s1200/Maracuy%C3%A1%20y%20Mango%20Frasco.png",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnKzNw8_qKUKqeHCxzFCueAyUqs69dPlBTtYSiuNjuiEs_aqEd74oqzM9Z55ElocbOUG2UL92b8g5OM6cQomRYqcQXo0nCa9NqfccRLXDwdzJvo7hgkGq94mjBU-7LAqvGPra1vP_zLyJ93KjmKNSVs73BHlaph-1p80g-fnxr4kBHE4A-PM1sxq-457oE/s1200/Maracuy%C3%A1%20y%20Mango%20Textura.png",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Mora y Coco",
+    "perfil": "Cremosa y profunda",
+    "descripcion": "Para tablas de quesos, pan de masa madre, granola con yogur griego y postres.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXNqyayKCuQ_UD294Kk6dfzQVhvUHhAbsyZ8nIdwA-CjfdXrxtHypxHZjPTVPT_iMlfemTFD-MFQNJjP5RC6IOaK_dWwo5iZtg0N5acUBtrKs_ksjG0MW-N1rWvFovwh8F_UQMo0UAj6q-13IVywUylnybDfajpkqVot9Bko2VleT3djE6q6tVrU6QRlYO/s1200/Mora%20y%20Coco%20Frasco.png",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5ZP4aj8PkVRj2FiV5ZAcutOsQdupfAXcYNv9nO0G2nYaujzf9AEtUK5-0WQd86DTVb8oQiJmFTQUVl7bXQ6-A01I_huPKb1a5ctTi5U2PIk_pBUltWLEkgzqKksL-HFaXteFCGRSOt06gNvGH_DyhbWupFub6lhrgsiC7SP1nWpZi3s5n6Xvq8QCvAssq/s1200/Mora%20y%20Coco%20Textura.png",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Fresa y Canela",
+    "perfil": "Clásica con un toque cálido",
+    "descripcion": "Sobre pan artesanal, tostadas francesas o crepes; también con avena, smoothies y helado.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEie-5WWYPmxUXNeq9VL6G7u0reDmMuHfyLAWlEI-IQWKuq1OdosqFNk3IQSE61w6qB0An0bmCBwWc0M6j-xbJP4VpfVqxVgrq8TNFtarEVmxC879KTn1X34xOW88uxuKazV2S_6lu4bry1QSlPfu14ptW_C-SRGpvB3X1F_-AD-6bqaj1CufffR_SWRpDpm/s1200/Fresa%20y%20Canela%20Frasco.png",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfW1XesLCP2I387f9Edh-RezMvaPpKOeKO1iORLWzyVQtp5qyWrxB9HO2Y4FrhjDKlMlpIWBupXeH6dvgB7doHmO2p_r9PdcmztxHm2DBZqyqoxbZapRbT6ei2Pnib2Iz5Y0kV0WAK1sz89o3upMOs499lWrhYoToW2TULwoLSU0XCTcD3qMTBR7FF7K3y/s1200/Fresa%20y%20Canela%20Textura.png",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Piña y Hierbabuena",
+    "perfil": "Vibrante y aromática",
+    "descripcion": "Sobre omelette o tostadas con ricotta, con carnes blancas, en cócteles y limonadas.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGw7KBD7BsoCJKOlFZr9Tb35gvJ9wiEN6y6RfewIabIUZRBoI9RWD49Kdq5fq8cWKoEBEXSWHG1zG1MDPI1LQZj-MicBjC_VVz3e0huFq88312AYBcEIz0Qma2azMQNZ5JWPNy8RW1-6awpxxRlCs5QdnmXBB9Cu_vnOtr665n8rD_bECS8sJ6BmSB68WE/s1200/Pi%C3%B1a%20y%20Hierbabuena%20Frasco.png",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2ANnG6tvc582v1wPtgyzQPJpsuF6CBQ39rrm1pNtlegbdKKRXLWNDxjcKfip6gOZK1U6vFR-qxtoABWGFCVPmDBvw0uk0KDnMDPno_rb6ljhoup9inTeumx1EL1EF4LJWojuthZEQguNrrmAbPfv5kqlMAjtPPNHPObn5tMTyaLv_zXzWKhB1fFNuPi_C/s1200/Pi%C3%B1a%20y%20Hierbabuena%20Textura.png",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Kiwi y Manzana",
+    "perfil": "Tropical e intensa",
+    "descripcion": "Con quesos maduros, galletas integrales y ensaladas con frutas. Refrescante para el brunch.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ9hcnnIRcLiC1J8UXaOQY9Nq0yK6hIwRAFuhpEDSKb7LnFgzP9uxmyNBTvKZIGJNJrY-SlLNnQB1HswmMVY1qPZAlCQsACpD4FlOPRefy_ebSJTcgtuRKeabjSlLxR4m1jh47tSZQIUHTHpfN740EWbizyes1en11mA-UvXMQXwYczETnEIxu4YMtXIeY/s1200/Kiwi%20y%20Manzana%20Frasco.png",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsd6OjQtwUX8pWnePegostBqkREJDrsXBUWtkyxBn0k-AE9fge5NwA9FqBcWtlPosJI9p4QMXoyB4FhLgy_DcW3-etG-J_tDyPD-ZZ-AqW0y_5rnsicDlSyMxLGxhMhbvvrS1WV2JAlz7K-TbSBJKuTf-FHRHtVKO8hY90b9yfVSDqFVI3jSAm9v0pYbYa/s1200/Kiwi%20y%20Manzana%20Textura.png",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Uchuva y Naranja",
+    "perfil": "Agridulce y luminosa",
+    "descripcion": "Con pollo, barbacoas y wraps; con quesos azules, crackers o sobre helado de vainilla.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOAtacfiE4dbJrX3h4dHeNZA8XHIiaO4_5pPHe3wOCMTl-5se75rN15r1DrU-Q93WRaW8Hp09AK6bra_cwATZq9yRvsv_sIZdhvtV3UV_NEt5XZTT_K8YHBKngXTP7InCepNNOIJ5T4BTW_x7soIdDsAvXoU5oHDQsOxEYm0A-sXruVjkATEnngSxoWET6/s1200/Uchuva%20y%20Naranja%20Frasco.png",
+    "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEguvWCBvt9U6HykfVQeMI5mdZ9UmbS6YD_mxAmGuBRDoZJAniGJMnrW9cWqbz0WRhcm9hnlzvMc5MGJq1TqXqsshAZjJtn5eU5DvzGk07OEJpBmQrx0JRy7cnEr42CXnRGIFD0YcladbYqXpvY1OHB6yTQOX8cNlVUgMDTqC_SucHy66NC_Y7_DQf2u_YHE/s1200/Uchuva%20y%20Naranja%20Textura.png",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Gulupa y Guayaba",
+    "perfil": "Exótica y aromática",
+    "descripcion": "Con quesos frescos y tablas de picada, o como base agridulce de salsas para carnes.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDTeRsXSwZ2fRAx6ICr0hyphenhyphenLEpuaXJ1j5icDTjUDg1T9F8mDZJydUZKSB1TBk4HPNbR_fJoY6tvlh7zyPoEM1c60kgR8o1sIE9iEW6P_d1Kg-PDRbc5c0RC9PDY2bA0Lkn4ZFRo4P1S5ar9lhfnP9FTRygvlyRsN3SPSZPlA5BpKNVbwLa0UuqfY4SBM9Qn/s1200/Gulupa%20y%20Guayaba%20Unificado.png",
+    "imagenAlterna": "",
+    "etiqueta": "",
+    "disponible": true
+  },
+  {
+    "nombre": "Piña y Chile Habanero",
+    "perfil": "¡Para los valientes!",
+    "descripcion": "Dulce con un picante que no invade. Con quesos, hamburguesas, tacos, burritos y pizza.",
+    "precio": 15000,
+    "contenido": "105 ml",
+    "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYBSPmLKbty9VmRHgHmpVIIhbZr7xqev0UE-JgF3C3wBjJmgqxewYovyxEpyW2Hh6mRzhHIrYk1q6hffOKg1bFCZ7iBjg-a1d0AiY4HNxjrpSoxlPa5MssdbJ-lazXG6BGGjrGx340SgrBwCx3sMSoD9HGIy0RcDkSv5RYOeuyZtE6lkqopekTxgS5dHLs/s1200/Pi%C3%B1a%20y%20Habanero%20Unificado.png",
+    "imagenAlterna": "",
+    "etiqueta": "Picante",
+    "disponible": true
+  }
+]
