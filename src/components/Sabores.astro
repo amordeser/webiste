@@ -1,9 +1,14 @@
 ---
 import sabores from '../data/sabores.json';
-import sitio from '../data/sitio.json';
 import Icono from './Icono.astro';
 import { enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
 const visibles = sabores.filter((s) => s.disponible);
+
+/** "Mango y Maracuyá" → "mango-y-maracuya" (para el id de cada ficha). */
+const slug = (t: string) =>
+  t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const pedir = (s: { nombre: string; contenido: string }) =>
+  enlaceWhatsapp(`¡Hola! Quiero pedir la mermelada de ${s.nombre} (${s.contenido}).`);
 ---
 <section id="sabores" class="seccion fondo-lino">
   <div class="contenedor">
@@ -18,30 +23,99 @@ const visibles = sabores.filter((s) => s.disponible);
     </div>
 
     <div class="productos">
-      {visibles.map((s) => (
-        <article class="producto" data-revelar>
-          <a href={enlaceWhatsapp(`¡Hola! Quiero pedir la mermelada de ${s.nombre} (${s.contenido}).`)} target="_blank" rel="noopener">
-            <div class:list={['producto__imagen', { 'con-alterna': s.imagenAlterna }]}>
-              <img class="producto__foto" src={tamano(s.imagen, 800)} alt={`Mermelada de ${s.nombre}`} loading="lazy" width="800" height="1000" />
-              {s.imagenAlterna && (
-                <img class="producto__foto producto__foto--alterna" src={tamano(s.imagenAlterna, 800)} alt="" loading="lazy" width="800" height="1000" />
-              )}
-              {s.etiqueta && <span class="insignia">{s.etiqueta}</span>}
-              <span class="producto__accion">Pedir por WhatsApp</span>
-            </div>
-            <div class="producto__info">
-              <p class="producto__perfil">{s.perfil}</p>
-              <h3>{s.nombre}</h3>
-              <p class="producto__descripcion">{s.descripcion}</p>
-              <div class="producto__precio">
-                <span>{precioCOP(s.precio)}</span>
-                <span class="separador"></span>
-                <span class="producto__contenido">{s.contenido}</span>
+      {visibles.map((s) => {
+        const id = `ficha-${slug(s.nombre)}`;
+        const enlace = s.ficha
+          ? { href: `#${id}`, 'data-ficha': id, 'aria-haspopup': 'dialog' }
+          : { href: pedir(s), target: '_blank', rel: 'noopener' };
+        return (
+          <article class="producto" data-revelar>
+            <a {...enlace}>
+              <div class:list={['producto__imagen', { 'con-alterna': s.imagenAlterna }]}>
+                <img class="producto__foto" src={tamano(s.imagen, 800)} alt={`Mermelada de ${s.nombre}`} loading="lazy" width="800" height="1000" />
+                {s.imagenAlterna && (
+                  <img class="producto__foto producto__foto--alterna" src={tamano(s.imagenAlterna, 800)} alt="" loading="lazy" width="800" height="1000" />
+                )}
+                {s.etiqueta && <span class="insignia">{s.etiqueta}</span>}
+                {!s.ficha && <span class="producto__accion">Pedir por WhatsApp</span>}
               </div>
-            </div>
-          </a>
-        </article>
-      ))}
+              <div class="producto__info">
+                <p class="producto__perfil">{s.perfil}</p>
+                <h3>{s.nombre}</h3>
+                <p class="producto__descripcion">{s.descripcion}</p>
+                <div class="producto__precio">
+                  <span>{precioCOP(s.precio)}</span>
+                  <span class="separador"></span>
+                  <span class="producto__contenido">{s.contenido}</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        );
+      })}
     </div>
   </div>
+
+  {visibles.filter((s) => s.ficha).map((s) => {
+    const id = `ficha-${slug(s.nombre)}`;
+    const fotos = [s.imagen, s.imagenAlterna].filter(Boolean) as string[];
+    return (
+      <dialog class="ficha" id={id} aria-labelledby={`${id}-titulo`}>
+        <button class="ficha__cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+        <div class="ficha__galeria">
+          <div class="ficha__principal">
+            <img src={tamano(fotos[0], 1000)} alt={`Mermelada de ${s.nombre}`} width="1000" height="1250" data-principal />
+          </div>
+          {fotos.length > 1 && (
+            <div class="ficha__miniaturas">
+              {fotos.map((f, i) => (
+                <button type="button" class:list={['ficha__miniatura', { activa: i === 0 }]} data-foto={tamano(f, 1000)} aria-label={`Ver foto ${i + 1}`}>
+                  <img src={tamano(f, 200)} alt="" width="200" height="250" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="ficha__info">
+          <p class="producto__perfil">{s.perfil}</p>
+          <h3 id={`${id}-titulo`}>{s.nombre}</h3>
+          <p class="ficha__texto">{s.ficha!.texto}</p>
+          <dl class="ficha__detalles">
+            {s.ficha!.detalles.map((d) => (
+              <div><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></div>
+            ))}
+          </dl>
+          <p class="ficha__precio">{precioCOP(s.precio)} <span>precio unitario</span></p>
+          <a class="boton boton--primario" href={pedir(s)} target="_blank" rel="noopener">Pedir por WhatsApp <Icono nombre="flecha" /></a>
+        </div>
+      </dialog>
+    );
+  })}
 </section>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-ficha]').forEach((enlace) => {
+    enlace.addEventListener('click', (e) => {
+      const ficha = document.getElementById(enlace.dataset.ficha!) as HTMLDialogElement | null;
+      if (!ficha?.showModal) return; // navegador sin <dialog>: deja el enlace normal
+      e.preventDefault();
+      ficha.showModal();
+      document.documentElement.classList.add('sin-scroll');
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.ficha').forEach((ficha) => {
+    const principal = ficha.querySelector<HTMLImageElement>('[data-principal]');
+    ficha.addEventListener('close', () => document.documentElement.classList.remove('sin-scroll'));
+    ficha.addEventListener('click', (e) => {
+      const objetivo = e.target as HTMLElement;
+      // Clic en el fondo oscuro o en la X: cerrar
+      if (objetivo === ficha || objetivo.closest('[data-cerrar]')) return ficha.close();
+      const mini = objetivo.closest<HTMLButtonElement>('[data-foto]');
+      if (mini && principal) {
+        principal.src = mini.dataset.foto!;
+        ficha.querySelectorAll('.ficha__miniatura').forEach((b) => b.classList.toggle('activa', b === mini));
+      }
+    });
+  });
+</script>

@@ -8,7 +8,32 @@
     "imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRbLxf3tTCR5UqLw7GGocb9U2RpTzAjMq8DOotov6B0YrHBLIBUkbu3Hj8mFU-cHe2pMjaD4k2ucDw2znsp79268YByVtqvqkf64aY0oKwffY5ySd3naTcP6-5Gx-PIO9LHChHSeSQAqDn9kmP_7aqY3_s_TMy3AxrRJa3H4KkEkkHBGWo0LQIH3hk3Wta/s1200/Maracuy%C3%A1%20y%20Mango%20Frasco.png",
     "imagenAlterna": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnKzNw8_qKUKqeHCxzFCueAyUqs69dPlBTtYSiuNjuiEs_aqEd74oqzM9Z55ElocbOUG2UL92b8g5OM6cQomRYqcQXo0nCa9NqfccRLXDwdzJvo7hgkGq94mjBU-7LAqvGPra1vP_zLyJ93KjmKNSVs73BHlaph-1p80g-fnxr4kBHE4A-PM1sxq-457oE/s1200/Maracuy%C3%A1%20y%20Mango%20Textura.png",
     "etiqueta": "",
-    "disponible": true
+    "disponible": true,
+    "ficha": {
+      "texto": "Fresca y ligeramente ácida. Perfecta sobre tostadas con queso crema, como topping de yogur o para acompañar una tabla de quesos suaves. Va increíble con pancakes, waffles, carnes, pescados y pollo. También funciona en coctelería y como infusión aromática.",
+      "detalles": [
+        {
+          "etiqueta": "Presentación",
+          "valor": "Frasco individual"
+        },
+        {
+          "etiqueta": "Contenido neto",
+          "valor": "105 ml de sabrosura en cada frasco"
+        },
+        {
+          "etiqueta": "Duración",
+          "valor": "3 meses. Una vez abierta, refrigerar"
+        },
+        {
+          "etiqueta": "Medidas",
+          "valor": "5,0 cm de ancho × 8,0 cm de alto × 5,0 cm de profundidad"
+        },
+        {
+          "etiqueta": "Peso",
+          "valor": "0,211 kg"
+        }
+      ]
+    }
   },
   {
     "nombre": "Mora y Coco",
