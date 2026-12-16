@@ -3,6 +3,7 @@ import sitio from '../data/sitio.json';
 import sabores from '../data/sabores.json';
 import colecciones from '../data/colecciones.json';
 import Icono from './Icono.astro';
+import Arbol from './Arbol.astro';
 import { enlaceWhatsapp } from '../lib/utils';
 const anio = new Date().getFullYear();
 ---
@@ -10,7 +11,7 @@ const anio = new Date().getFullYear();
   <div class="pie__franja">
     <div class="contenedor pie__superior">
       <div>
-        <a class="logo logo--grande" href="#inicio">{sitio.nombre}</a>
+        <a class="logo logo--grande" href="#inicio"><Arbol class="logo__arbol" />{sitio.nombre}</a>
         <p class="pie__lema">Mermeladas artesanales hechas a mano en {sitio.origen}.</p>
       </div>
       <div class="pie__contacto">
