@@ -450,6 +450,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 768px) { .ficha__info { padding: 3rem 2.5rem; justify-content: center; } }
 .ficha__info h3 { font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1.1; color: var(--primario); }
 .ficha__texto { line-height: 1.7; color: var(--texto-suave); }
+.ficha__nota { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--primario); margin-top: -.25rem; }
 .ficha__detalles { margin: 0; border-top: 1px solid var(--borde); }
 .ficha__detalles div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--borde); font-size: .85rem; }
 .ficha__detalles dt { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); padding-top: .15rem; }

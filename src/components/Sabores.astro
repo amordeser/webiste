@@ -80,6 +80,7 @@ const pedir = (s: { nombre: string; contenido: string }) =>
           <p class="producto__perfil">{s.perfil}</p>
           <h3 id={`${id}-titulo`}>{s.nombre}</h3>
           <p class="ficha__texto">{s.ficha!.texto}</p>
+          {s.ficha!.nota && <p class="ficha__nota">{s.ficha!.nota}</p>}
           <dl class="ficha__detalles">
             {s.ficha!.detalles.map((d) => (
               <div><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></div>
