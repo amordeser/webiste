@@ -328,6 +328,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .cita { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 2rem; }
 .parrafo-centro { max-width: 42rem; margin: 0 auto 3rem; }
 .parrafo-centro + .parrafo-centro { margin-top: -2rem; }
+.resalte { font-family: var(--serif); font-size: 1.2em; color: var(--primario); white-space: nowrap; }
 #nosotros .cita { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.4; }
 .programas { display: grid; gap: 1rem; margin-bottom: 3rem; text-align: left; }
 @media (min-width: 640px) { .programas { grid-template-columns: 1fr 1fr; } }
