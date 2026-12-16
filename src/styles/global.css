@@ -109,6 +109,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .logo { font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.025em; transition: color .3s; }
 @media (min-width: 768px) { .logo { font-size: 1.9rem; } }
 .logo:hover { color: var(--primario); }
+.logo { display: inline-flex; align-items: center; gap: .6rem; }
+.logo__arbol { height: 2.4rem; width: auto; color: #4a5522; flex-shrink: 0; }
+@media (min-width: 768px) { .logo__arbol { height: 3rem; } }
 .menu { display: flex; align-items: center; gap: 2.5rem; }
 .menu__enlace { font-size: .75rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; color: var(--texto-suave); transition: color .3s; }
 .menu__enlace:hover { color: var(--texto); }

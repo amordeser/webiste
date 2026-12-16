@@ -1,11 +1,12 @@
 ---
 import sitio from '../data/sitio.json';
 import Icono from './Icono.astro';
+import Arbol from './Arbol.astro';
 import { enlaceWhatsapp } from '../lib/utils';
 ---
 <header class="encabezado">
   <nav class="contenedor encabezado__fila" aria-label="Principal">
-    <a href="#inicio" class="logo">{sitio.nombre}</a>
+    <a href="#inicio" class="logo"><Arbol class="logo__arbol" />{sitio.nombre}</a>
 
     <ul class="menu" id="menu-principal">
       {sitio.menu.map((item) => <li><a class="menu__enlace subrayado" href={item.enlace}>{item.texto}</a></li>)}
