@@ -1,0 +1,19 @@
+{
+  "ocasiones": [
+    { "titulo": "Matrimonios", "texto": "Recordatorios personalizados que celebran el amor y la unión." },
+    { "titulo": "Baby showers y nacimientos", "texto": "Un detalle dulce y delicado para dar la bienvenida a la vida." },
+    { "titulo": "Lanzamientos de marca o productos", "texto": "Obsequios con identidad, ideales para sorprender aliados y clientes." },
+    { "titulo": "Eventos empresariales", "texto": "Kits de agradecimiento que refuerzan vínculos con equipos y proveedores." },
+    { "titulo": "Cumpleaños, aniversarios y celebraciones íntimas", "texto": "Regalos con propósito que se comparten y se disfrutan." }
+  ],
+  "promesas": [
+    { "titulo": "Empaques únicos", "texto": "Cada frasco es una pieza cuidadosamente elaborada que une sabor y estética." },
+    { "titulo": "Combinaciones artesanales", "texto": "Elige entre nuestros sabores de Fruta Untable para crear tu propio detalle." },
+    { "titulo": "Una presentación que enamora", "texto": "Desde el primer instante, un regalo que se siente, se saborea y se recuerda." }
+  ],
+  "fotos": [
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKXyOsFul7GQjkQmDwJl7lerWtIj0kZ888rygCmnuLJuaWh900i6yU8iNnnhaTg5r_dBAIXkB4UHmzbQs4HShHT7qiWo0FUOcUH1qLkfGxBxquOJAmNvlUvWkKGLh92Dk8pYSuSBq02G5DIjITEGkWlmPkvTfYPcr4FLRCv7cobBYsz-dIKK4Vk3Ay9nTg/s1200/2022-03-02-13-24-45-230.jpg",
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJAMA6vNcdRScwBhs6XaflkBwOvONmvVlQCe1_vfebN0I2eGc2tCCnSH_FY-qNljnkLiRrnBBnRvhZnDE-21e40oT4WpN8r4_YCo9J3byER3-rpsBCf8YoL4hKkWgAzIz-16VNFjs5g0ZHM8SyxNhRjMALL6Hgpcx-AauLbyS-dVGZQsiYNNzvYISzi7KG/s1200/pack%205-2.jpg",
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjugiD-eARZ0KNKcZ1DZkNrx9-gYwROa3q86mx8Cb48HEZ9o7Jw5Xn6MrSz01D43fzsBNlcfyS-I1RgH2eKsSzhdBWiH4uQHUtEfqiXp4NXJ4p5cqh4L2BSAexU0JUQ_ae3-RW4LB1fOvoFMykKLPWyE4LN2O1cI5qBpZlGukwBobmeyP2Sp1zVNEcfZMZJ/s1200/Pack%205.jpg"
+  ]
+}

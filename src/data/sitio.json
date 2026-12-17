@@ -28,6 +28,10 @@
       "enlace": "/cajas-de-regalo/"
     },
     {
+      "texto": "Recordatorios",
+      "enlace": "/recordatorios/"
+    },
+    {
       "texto": "Nosotros",
       "enlace": "#nosotros"
     },

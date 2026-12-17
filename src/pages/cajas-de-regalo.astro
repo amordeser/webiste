@@ -5,12 +5,9 @@ import Pie from '../components/Pie.astro';
 import Icono from '../components/Icono.astro';
 import cajas from '../data/cajas.json';
 import sabores from '../data/sabores.json';
-import colecciones from '../data/colecciones.json';
 import sitio from '../data/sitio.json';
 import { enlace, enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
 
-// Presentaciones personalizadas (vienen de la antigua sección del inicio).
-const personalizados = colecciones.filter((c) => !c.nombre.toLowerCase().includes('caja') && !c.nombre.includes('Guatapé'));
 const disponibles = sabores.filter((s) => s.disponible);
 ---
 <Base
@@ -70,27 +67,6 @@ const disponibles = sabores.filter((s) => s.disponible);
       </div>
     </section>
 
-    {personalizados.length > 0 && (
-      <section class="seccion">
-        <div class="contenedor">
-          <div class="titulo-centro" data-revelar>
-            <p class="antetitulo">Para tus celebraciones</p>
-            <h2>Detalles personalizados</h2>
-          </div>
-          <div class="cajas-extra">
-            {personalizados.map((p) => (
-              <a class="cajas-extra__tarjeta" href={enlaceWhatsapp(`¡Hola! Quiero cotizar: ${p.nombre} (${p.detalle}).`)} target="_blank" rel="noopener" data-revelar>
-                <div class="cajas-extra__imagen"><img src={tamano(p.imagen, 900)} alt={p.nombre} loading="lazy" width="900" height="1125" /></div>
-                <p class="producto__perfil">{p.detalle}</p>
-                <h3>{p.nombre}</h3>
-                <p class="texto-suave">{p.descripcion}</p>
-                <span class="enlace-flecha">Cotizar <Icono nombre="flecha" /></span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
 
     <section class="seccion fondo-lino">
       <div class="contenedor-angosto centrado" data-revelar>

@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import Icono from '../components/Icono.astro';
+import Arbol from '../components/Arbol.astro';
+import datos from '../data/recordatorios.json';
+import colecciones from '../data/colecciones.json';
+import sitio from '../data/sitio.json';
+import { enlaceWhatsapp, tamano } from '../lib/utils';
+
+// Presentaciones personalizadas (frasco con etiqueta y recordatorios mini).
+const presentaciones = colecciones.filter((c) => !c.nombre.toLowerCase().includes('caja') && !c.nombre.includes('Guatapé'));
+const cotizar = (que: string) => enlaceWhatsapp(`¡Hola! Quiero cotizar recordatorios para ${que}.`);
+---
+<Base
+  titulo={`Regalos y recordatorios · ${sitio.nombre}`}
+  descripcion="Recordatorios y regalos personalizados de mermeladas artesanales Amor de Ser para matrimonios, baby showers, eventos empresariales, lanzamientos y celebraciones."
+>
+  <Encabezado />
+  <main id="contenido">
+    <!-- Portada -->
+    <section class="recordatorios-portada">
+      <div class="recordatorios-portada__fondo" aria-hidden="true"><Arbol class="recordatorios-portada__arbol" /></div>
+      <div class="contenedor recordatorios-portada__fila">
+        <div class="recordatorios-portada__texto" data-revelar>
+          <p class="antetitulo antetitulo--dorado">Regalos y recordatorios</p>
+          <h1>Cuando un detalle<br /><em>habla por ti</em></h1>
+          <p class="recordatorios-portada__lema">
+            Nuestra línea de regalos y recordatorios está pensada para quienes entienden que lo especial no está en lo genérico, sino en lo auténtico.
+          </p>
+          <div class="acciones">
+            <a class="boton boton--crema" href={enlaceWhatsapp('¡Hola! Quiero cotizar recordatorios personalizados.')} target="_blank" rel="noopener">Cotizar por WhatsApp <Icono nombre="flecha" /></a>
+            <a class="boton boton--claro" href="#ocasiones">Ver ocasiones</a>
+          </div>
+        </div>
+        <div class="recordatorios-collage" data-revelar="derecha">
+          {datos.fotos.map((f, i) => (
+            <div class={`recordatorios-collage__foto recordatorios-collage__foto--${i + 1}`}>
+              <img src={tamano(f, 900)} alt="Recordatorios de mermelada Amor de Ser" width="900" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Introducción -->
+    <section class="seccion fondo-lino">
+      <div class="contenedor-angosto centrado" data-revelar>
+        <p class="cita">
+          Cada frasco es una pieza cuidadosamente elaborada que une <em>sabor, estética y propósito</em>.
+        </p>
+        <p class="texto-suave parrafo-centro">Una opción ideal para momentos que merecen ser recordados con intención.</p>
+      </div>
+    </section>
+
+    <!-- Ocasiones -->
+    <section id="ocasiones" class="seccion">
+      <div class="contenedor">
+        <div class="titulo-centro" data-revelar>
+          <p class="antetitulo">Para cada celebración</p>
+          <h2>Momentos que merecen recordarse</h2>
+        </div>
+        <ul class="ocasiones">
+          {datos.ocasiones.map((o, i) => (
+            <li class="ocasion" data-revelar>
+              <span class="ocasion__numero">0{i + 1}</span>
+              <h3>{o.titulo}</h3>
+              <p>{o.texto}</p>
+              <a class="enlace-flecha" href={cotizar(o.titulo.toLowerCase())} target="_blank" rel="noopener">Cotizar <Icono nombre="flecha" /></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Presentaciones -->
+    {presentaciones.length > 0 && (
+      <section class="seccion fondo-lino">
+        <div class="contenedor">
+          <div class="titulo-centro" data-revelar>
+            <p class="antetitulo">Presentaciones</p>
+            <h2>Detalles personalizados</h2>
+          </div>
+          <div class="cajas-extra">
+            {presentaciones.map((p) => (
+              <a class="cajas-extra__tarjeta" href={enlaceWhatsapp(`¡Hola! Quiero cotizar: ${p.nombre} (${p.detalle}).`)} target="_blank" rel="noopener" data-revelar>
+                <div class="cajas-extra__imagen"><img src={tamano(p.imagen, 900)} alt={p.nombre} loading="lazy" width="900" height="1125" /></div>
+                <p class="producto__perfil">{p.detalle}</p>
+                <h3>{p.nombre}</h3>
+                <p class="texto-suave">{p.descripcion}</p>
+                <span class="enlace-flecha">Cotizar <Icono nombre="flecha" /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Lo que cuidamos -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo-centro" data-revelar>
+          <p class="antetitulo">Experiencias que se sienten</p>
+          <h2>Se saborean y se <em>recuerdan</em></h2>
+        </div>
+        <div class="promesas">
+          {datos.promesas.map((p) => (
+            <div class="promesa" data-revelar>
+              <Arbol class="promesa__arbol" />
+              <h3>{p.titulo}</h3>
+              <p class="texto-suave">{p.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="recordatorios-cierre">
+      <div class="contenedor-angosto centrado" data-revelar>
+        <p class="antetitulo antetitulo--dorado">Un detalle con alma, sabor y sentido</p>
+        <h2>Planeemos juntos ese <em>regalo especial</em></h2>
+        <div class="acciones recordatorios-cierre__acciones">
+          <a class="boton boton--crema" href={enlaceWhatsapp('¡Hola! Quiero planear un regalo especial con Amor de Ser.')} target="_blank" rel="noopener">Escríbenos por WhatsApp <Icono nombre="flecha" /></a>
+          <a class="boton boton--claro" href={`mailto:${sitio.correo}?subject=${encodeURIComponent('Cotización de recordatorios')}`}>{sitio.correo}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Pie />
+</Base>
