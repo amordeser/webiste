@@ -329,7 +329,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (hover: none) { .tarjeta-imagen__accion { opacity: 1; transform: none; } }
 
 /* ---------- Nosotros ---------- */
-.cita { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 2rem; }
+.cita { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 2rem; }
 .parrafo-centro { max-width: 42rem; margin: 0 auto 3rem; }
 .parrafo-centro + .parrafo-centro { margin-top: -2rem; }
 .resalte { font-family: var(--serif); font-size: 1.2em; font-weight: 700; color: var(--primario); white-space: nowrap; }
