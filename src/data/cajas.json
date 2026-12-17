@@ -1,0 +1,42 @@
+[
+  {
+    "nombre": "Caja Colección",
+    "resumen": "Para coleccionistas de sabor",
+    "texto": "Una selección premium que permite explorar la variedad de Fruta Untable en su máxima expresión.",
+    "cantidad": 5,
+    "medidas": "29,5 cm de ancho × 11,0 cm de alto × 5,0 cm de profundidad",
+    "peso": "1,10 kg",
+    "precio": 80000,
+    "imagenes": [
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhN-nC4TQRspmrvCkl6AGWQCBNYTRCy7h6FxKV1IxUGuXKVCdYu7Mt-bAfaj9iBxJX5jvdFggx1JG8vMq9YSlYDfZXUmM9F4i9myTKXhb8xpqVZGDld3wFOtHbqmPPJS-ZDx5ZSxtkv4-P0foDwFnPlGNvAOZmkpqF1N4iidaODgmdOBwgr1mObJrnkyXCt/s1600/MOLV5795.PNG"
+    ],
+    "nota": ""
+  },
+  {
+    "nombre": "Caja Compartir",
+    "resumen": "Diseñada para conectar",
+    "texto": "Un pack generoso que invita a compartir con los que amamos. Una experiencia ideal para descubrir sabores juntos y crear momentos de bienestar en compañía.",
+    "cantidad": 4,
+    "medidas": "20,0 cm de ancho × 9,0 cm de alto × 5,0 cm de profundidad",
+    "peso": "0,860 kg",
+    "precio": 63000,
+    "imagenes": [
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2Fvvz0Ac8HzcvaT-Yvd9D6s0xRFxHTLCUa8L0LkPsuR2mRxse93gZx9_l9Y6pl9XqulBYBz_dlITUHmPrc82XOXhgcMgDHrAiXDtfTh1ZskChv1TGZte5uY6wcyVpZ3qtsZgOgEnXuZ_3HFPbCtWRENnWLDaGngRAyYUC78I8MTvmHGod9piAQEswLC5J/s1200/AMGGE2373.JPG"
+    ],
+    "nota": ""
+  },
+  {
+    "nombre": "Caja Edición Guatapé",
+    "resumen": "Nuestro paquete más especial",
+    "texto": "Su diseño emblemático celebra Guatapé, evoca los coloridos zócalos y calles del pueblo. Un regalo que cuenta nuestra historia local.",
+    "cantidad": 3,
+    "medidas": "16,0 cm de ancho × 6,5 cm de alto × 8,5 cm de profundidad",
+    "peso": "0,670 kg",
+    "precio": 50000,
+    "imagenes": [
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmEEdWM9nn1qkptS_d6isEi_tcblmgxGKjVK0ddkaGQGXmPDZWxJk8kO2cDUtm0RfQMt9Lj7He_GlE08F4BokZwv_mCK6DLbdn1if6XKKZto1xtnq81xsrx3GzOWI93-rMlc-xS3kS7pvm007O_J1RLZNXHTepaXudHWGfBZA-sIb15EFGaa4mOmBMawHc/s1600/ERHZ2777.PNG",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXE4cwAz9eBQxvaSU3XtpP8jR2NCr6H-vPawjZdlP76Z9jwFkzQrdOu5L8Y5AodepEk3gmOxCrzYmfXTReVkaajdtrX6zkKDAjmXBncqjquZbpAhMKxhdG33doUhaH2vXbEztkVCYGFgYpEC_CHnh4qSmjyd2YFDn0KqJJ7awgypW7Q2lvUACz0t6EQa6W/s1200/Caja%20cerrrada.png"
+    ],
+    "nota": "Producto con identidad guatapense"
+  }
+]

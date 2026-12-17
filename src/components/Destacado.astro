@@ -1,7 +1,7 @@
 ---
 import sitio from '../data/sitio.json';
 import Icono from './Icono.astro';
-import { enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
+import { enlace, enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
 const d = sitio.destacado;
 ---
 <section id="destacado" class="seccion">
@@ -18,6 +18,7 @@ const d = sitio.destacado;
       <a class="boton boton--primario" href={enlaceWhatsapp(`¡Hola! Quiero pedir la ${d.titulo}.`)} target="_blank" rel="noopener">
         {d.boton} <Icono nombre="flecha" />
       </a>
+      <a class="enlace-flecha destacado__mas" href={enlace('/cajas-de-regalo/')}>Ver todas las cajas <Icono nombre="flecha" /></a>
     </div>
   </div>
 </section>

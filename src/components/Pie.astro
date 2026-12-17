@@ -1,17 +1,17 @@
 ---
 import sitio from '../data/sitio.json';
 import sabores from '../data/sabores.json';
-import colecciones from '../data/colecciones.json';
+import cajas from '../data/cajas.json';
 import Icono from './Icono.astro';
 import Arbol from './Arbol.astro';
-import { enlaceWhatsapp } from '../lib/utils';
+import { enlace, enlaceWhatsapp } from '../lib/utils';
 const anio = new Date().getFullYear();
 ---
 <footer class="pie">
   <div class="pie__franja">
     <div class="contenedor pie__superior">
       <div>
-        <a class="logo logo--grande" href="#inicio"><Arbol class="logo__arbol" />{sitio.nombre}</a>
+        <a class="logo logo--grande" href={enlace('#inicio')}><Arbol class="logo__arbol" />{sitio.nombre}</a>
         <p class="pie__lema">Mermeladas artesanales hechas a mano en {sitio.origen}.</p>
       </div>
       <div class="pie__contacto">
@@ -31,11 +31,11 @@ const anio = new Date().getFullYear();
   <div class="contenedor pie__columnas">
     <div>
       <h4 class="pie__titulo">Sabores</h4>
-      <ul>{sabores.slice(0, 6).map((s) => <li><a href="#sabores">{s.nombre}</a></li>)}</ul>
+      <ul>{sabores.slice(0, 6).map((s) => <li><a href={enlace('#sabores')}>{s.nombre}</a></li>)}</ul>
     </div>
     <div>
       <h4 class="pie__titulo">Cajas de regalo</h4>
-      <ul>{colecciones.map((c) => <li><a href="#cajas">{c.nombre}</a></li>)}</ul>
+      <ul>{cajas.map((c) => <li><a href={enlace('/cajas-de-regalo/')}>{c.nombre}</a></li>)}</ul>
     </div>
     <div>
       <h4 class="pie__titulo">Medios de pago</h4>
@@ -47,7 +47,7 @@ const anio = new Date().getFullYear();
         <li><a href={sitio.redes.instagram} target="_blank" rel="noopener">Instagram</a></li>
         <li><a href={sitio.redes.facebook} target="_blank" rel="noopener">Facebook</a></li>
         <li><a href={sitio.redes.blog} target="_blank" rel="noopener">Blog</a></li>
-        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href={enlace('#faq')}>Preguntas frecuentes</a></li>
       </ul>
     </div>
   </div>

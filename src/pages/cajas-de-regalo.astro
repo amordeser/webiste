@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import Icono from '../components/Icono.astro';
+import cajas from '../data/cajas.json';
+import sabores from '../data/sabores.json';
+import colecciones from '../data/colecciones.json';
+import sitio from '../data/sitio.json';
+import { enlace, enlaceWhatsapp, precioCOP, tamano } from '../lib/utils';
+
+// Presentaciones personalizadas (vienen de la antigua sección del inicio).
+const personalizados = colecciones.filter((c) => !c.nombre.toLowerCase().includes('caja') && !c.nombre.includes('Guatapé'));
+const disponibles = sabores.filter((s) => s.disponible);
+---
+<Base
+  titulo={`Cajas de regalo · ${sitio.nombre}`}
+  descripcion="Cajas de regalo de mermeladas artesanales Amor de Ser: Caja Colección, Caja Compartir y Caja Edición Guatapé. Elige tus sabores favoritos."
+>
+  <Encabezado />
+  <main id="contenido">
+    <section class="seccion cajas-portada fondo-lino">
+      <div class="contenedor-angosto centrado" data-revelar>
+        <p class="antetitulo">Para regalar y compartir</p>
+        <h1>Cajas de <em>regalo</em></h1>
+        <p class="texto-suave cajas-portada__texto">
+          Cuando quieras regalar algo con intención y que sea memorable, nuestras cajas son ideales: vienen con un empaque especial, listas para entregar. Cada caja puede personalizarse con una selección de sabores para hacerla única.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor cajas">
+        {cajas.map((c, i) => (
+          <article class:list={['caja', { 'caja--invertida': i % 2 === 1 }]}>
+            <div class="destacado__imagen caja__imagen" data-revelar>
+              <img src={tamano(c.imagenes[0], 1200)} alt={c.nombre} loading={i === 0 ? 'eager' : 'lazy'} width="1200" height="1200" />
+              {c.imagenes[1] && <img class="destacado__alterna" src={tamano(c.imagenes[1], 1200)} alt="" loading="lazy" width="1200" height="1200" />}
+            </div>
+            <div class="caja__texto" data-revelar={i % 2 === 1 ? undefined : 'derecha'}>
+              <p class="caja__numero">0{i + 1}</p>
+              <p class="antetitulo">{c.resumen}</p>
+              <h2>{c.nombre}</h2>
+              <p class="texto-suave">{c.texto}</p>
+              <p class="caja__eleccion">Elige <strong>{c.cantidad} mermeladas</strong> de tu preferencia.</p>
+              <dl class="ficha__detalles">
+                <div><dt>Contenido</dt><dd>{c.cantidad} frascos de 105 ml</dd></div>
+                <div><dt>Medidas</dt><dd>{c.medidas}</dd></div>
+                <div><dt>Peso</dt><dd>{c.peso}</dd></div>
+              </dl>
+              {c.nota && <p class="ficha__nota">{c.nota}</p>}
+              <p class="ficha__precio">{precioCOP(c.precio)} <span>precio unitario</span></p>
+              <a class="boton boton--primario" href={enlaceWhatsapp(`¡Hola! Quiero pedir la ${c.nombre} (${c.cantidad} mermeladas).`)} target="_blank" rel="noopener">
+                Pedir por WhatsApp <Icono nombre="flecha" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="seccion fondo-lino">
+      <div class="contenedor-angosto centrado" data-revelar>
+        <p class="antetitulo">Arma tu caja</p>
+        <h2>Elige entre nuestros sabores</h2>
+        <ul class="cajas-sabores">
+          {disponibles.map((s) => <li><a href={enlace('#sabores')}>{s.nombre}</a></li>)}
+        </ul>
+        <a class="enlace-flecha" href={enlace('#sabores')}>Conoce cada sabor <Icono nombre="flecha" /></a>
+      </div>
+    </section>
+
+    {personalizados.length > 0 && (
+      <section class="seccion">
+        <div class="contenedor">
+          <div class="titulo-centro" data-revelar>
+            <p class="antetitulo">Para tus celebraciones</p>
+            <h2>Detalles personalizados</h2>
+          </div>
+          <div class="cajas-extra">
+            {personalizados.map((p) => (
+              <a class="cajas-extra__tarjeta" href={enlaceWhatsapp(`¡Hola! Quiero cotizar: ${p.nombre} (${p.detalle}).`)} target="_blank" rel="noopener" data-revelar>
+                <div class="cajas-extra__imagen"><img src={tamano(p.imagen, 900)} alt={p.nombre} loading="lazy" width="900" height="1125" /></div>
+                <p class="producto__perfil">{p.detalle}</p>
+                <h3>{p.nombre}</h3>
+                <p class="texto-suave">{p.descripcion}</p>
+                <span class="enlace-flecha">Cotizar <Icono nombre="flecha" /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="seccion fondo-lino">
+      <div class="contenedor-angosto centrado" data-revelar>
+        <p class="cita">Sorprende con nuestras cajitas, pensadas para llevar una experiencia de sabor y <em>bienestar</em>.</p>
+        <a class="boton boton--contorno" href={enlaceWhatsapp('¡Hola! Quiero armar una caja de regalo.')} target="_blank" rel="noopener">
+          Escríbenos <Icono nombre="flecha" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Pie />
+</Base>

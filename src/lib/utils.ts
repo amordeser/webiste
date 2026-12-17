@@ -26,3 +26,15 @@ export function tamano(url: string, px: number): string {
   if (!url.includes('googleusercontent.com')) return ruta(url);
   return url.replace(/\/(s\d+|w\d+(-h\d+)?[^/]*)\//, `/s${px}/`);
 }
+
+/**
+ * Enlace interno que funciona desde cualquier página:
+ *  - "#sabores"          → secciones de la página principal (…/#sabores)
+ *  - "/cajas-de-regalo/" → otra página, respetando el "base" del sitio
+ *  - "https://…"         → se usa tal cual
+ */
+export function enlace(destino: string): string {
+  if (/^https?:\/\//.test(destino)) return destino;
+  if (destino.startsWith('#')) return ruta('/') + destino;
+  return ruta(destino);
+}
