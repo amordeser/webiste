@@ -15,10 +15,14 @@ const anio = new Date().getFullYear();
         <p class="pie__lema">Mermeladas artesanales hechas a mano en {sitio.origen}.</p>
       </div>
       <div class="pie__contacto">
-        <p class="pie__titulo">Haz tu pedido</p>
+        <p class="pie__titulo">Contáctanos</p>
         <a class="pie__whatsapp" href={enlaceWhatsapp()} target="_blank" rel="noopener">
           <span>WhatsApp {sitio.whatsappVisible}</span>
           <Icono nombre="flecha" />
+        </a>
+        <a class="pie__correo" href={`mailto:${sitio.correo}`}>
+          <span class="pie__correo-etiqueta">Correo electrónico</span>
+          <span>{sitio.correo}</span>
         </a>
       </div>
     </div>
@@ -42,6 +46,7 @@ const anio = new Date().getFullYear();
       <ul>
         <li><a href={sitio.redes.instagram} target="_blank" rel="noopener">Instagram</a></li>
         <li><a href={sitio.redes.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={sitio.redes.blog} target="_blank" rel="noopener">Blog</a></li>
         <li><a href="#faq">Preguntas frecuentes</a></li>
       </ul>
     </div>

@@ -393,6 +393,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .pie__whatsapp .icono { box-sizing: content-box; width: 1rem; height: 1rem; padding: 1rem 1.25rem; background: var(--fondo); color: var(--texto); }
 .pie__whatsapp:hover { border-color: hsl(40 33% 97% / .4); }
 .pie__titulo { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: hsl(40 33% 97% / .4); margin-bottom: 1.25rem; }
+.pie__correo { display: flex; flex-direction: column; gap: .2rem; margin-top: 1rem; font-size: .875rem; color: hsl(40 33% 97% / .8); transition: color .3s; }
+.pie__correo-etiqueta { font-size: 10px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; opacity: .55; }
+.pie__correo:hover { color: #d8c48c; }
 .pie__contacto .pie__titulo { margin-bottom: .75rem; font-size: 10px; letter-spacing: .3em; }
 .pie__columnas { display: grid; gap: 2.5rem; padding-block: 3rem; }
 @media (min-width: 640px) { .pie__columnas { grid-template-columns: repeat(2, 1fr); } }

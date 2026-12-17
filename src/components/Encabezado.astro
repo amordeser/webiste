@@ -9,11 +9,15 @@ import { enlaceWhatsapp } from '../lib/utils';
     <a href="#inicio" class="logo"><Arbol class="logo__arbol" />{sitio.nombre}</a>
 
     <ul class="menu" id="menu-principal">
-      {sitio.menu.map((item) => <li><a class="menu__enlace subrayado" href={item.enlace}>{item.texto}</a></li>)}
+      {sitio.menu.map((item) => {
+        const externo = item.enlace.startsWith('http');
+        return <li><a class="menu__enlace subrayado" href={item.enlace} target={externo ? '_blank' : undefined} rel={externo ? 'noopener' : undefined}>{item.texto}</a></li>;
+      })}
     </ul>
 
     <div class="encabezado__iconos">
       <a class="icono-boton" href={sitio.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icono nombre="instagram" /></a>
+      <a class="icono-boton" href={sitio.redes.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icono nombre="facebook" /></a>
       <a class="icono-boton" href={enlaceWhatsapp()} target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"><Icono nombre="whatsapp" /></a>
       <button class="icono-boton menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
         <Icono nombre="menu" class="icono icono--abrir" />
